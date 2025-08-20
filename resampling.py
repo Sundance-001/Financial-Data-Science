@@ -14,4 +14,5 @@ data = pd.read_csv(filename, parse_dates= True, index_col = 0)
 weekly = data.resample('1W', label= 'right').last()
 monthly_resample = data.resample('ME', label = 'right').last()
 rets = np.log(data/ data.shift(1))
-rets.cumsum().apply(np.exp).plot(figsize = (10,6))
+rets.cumsum().apply(np.exp).plot(figsize = (10,6), subplots = True)
+
